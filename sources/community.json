@@ -1,0 +1,41 @@
+[
+  {
+    "key": "haul_truck",
+    "title": "Dump Truck",
+    "creator": "ElectroNick",
+    "url": "https://sketchfab.com/3d-models/781c616da8f44982a59cb3fc3fa67f98",
+    "creator_url": "https://sketchfab.com/ElectroNick",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "mirror": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-147/781c616da8f44982a59cb3fc3fa67f98.glb",
+    "path": "sources/geometry/haul_truck.glb",
+    "sha256": "4d5ad91e9701bb7fc47dfc346537bc70bd9540add5fde86a901b42aa2c194f90",
+    "catalog_triangles": 34307,
+    "bytes": 3928144
+  },
+  {
+    "key": "works_crane",
+    "title": "Liebherr tower crane",
+    "creator": "Cem Alagozlu",
+    "url": "https://sketchfab.com/3d-models/0f8befc223734608a5d54aad4904951f",
+    "creator_url": "https://sketchfab.com/cem.alagozlu",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "mirror": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-058/0f8befc223734608a5d54aad4904951f.glb",
+    "path": "sources/geometry/works_crane.glb",
+    "sha256": "662e6ecdd0acfc4ce826776c95d3f124886c403d8b984e384b16d81bb7d9196f",
+    "catalog_triangles": 178790,
+    "bytes": 22778880
+  },
+  {
+    "key": "process_yard",
+    "title": "Small gas plant",
+    "creator": "Jerez Felipe",
+    "url": "https://sketchfab.com/3d-models/79e1daac0dbe4b9385e03e6842aabeaa",
+    "creator_url": "https://sketchfab.com/fjerez",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "mirror": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-123/79e1daac0dbe4b9385e03e6842aabeaa.glb",
+    "path": "sources/geometry/process_yard.glb",
+    "sha256": "50ebc26f86d89346e01e210d0a81fda3bd3c1aac9e5bf82c86d93021e28805bf",
+    "catalog_triangles": 899200,
+    "bytes": 58317056
+  }
+]

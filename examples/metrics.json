@@ -1,0 +1,76 @@
+[
+  {
+    "asset": "Barrier",
+    "objects": 1,
+    "mesh_objects": 1,
+    "unique_meshes": 1,
+    "evaluated_mesh_triangles": 23822,
+    "chain_links": 0,
+    "visible_load_fragments": 0
+  },
+  {
+    "asset": "Hauler",
+    "objects": 437,
+    "mesh_objects": 422,
+    "unique_meshes": 45,
+    "evaluated_mesh_triangles": 221663,
+    "chain_links": 1260,
+    "visible_load_fragments": 264
+  },
+  {
+    "asset": "ProcessYard",
+    "objects": 191,
+    "mesh_objects": 191,
+    "unique_meshes": 191,
+    "evaluated_mesh_triangles": 898240,
+    "chain_links": 0,
+    "visible_load_fragments": 0
+  },
+  {
+    "asset": "Range",
+    "objects": 1,
+    "mesh_objects": 1,
+    "unique_meshes": 1,
+    "evaluated_mesh_triangles": 391426,
+    "chain_links": 0,
+    "visible_load_fragments": 0
+  },
+  {
+    "asset": "ServiceHall",
+    "objects": 416,
+    "mesh_objects": 393,
+    "unique_meshes": 33,
+    "evaluated_mesh_triangles": 276465,
+    "chain_links": 0,
+    "visible_load_fragments": 0
+  },
+  {
+    "asset": "ThermalPlant",
+    "objects": 123,
+    "mesh_objects": 123,
+    "unique_meshes": 123,
+    "evaluated_mesh_triangles": 480758,
+    "chain_links": 0,
+    "visible_load_fragments": 0,
+    "source_mesh_records": 1963,
+    "source_named_assemblies": 33
+  },
+  {
+    "asset": "TowerCrane",
+    "objects": 32,
+    "mesh_objects": 30,
+    "unique_meshes": 29,
+    "evaluated_mesh_triangles": 178847,
+    "chain_links": 0,
+    "visible_load_fragments": 0
+  },
+  {
+    "asset": "TransferBridge",
+    "objects": 499,
+    "mesh_objects": 491,
+    "unique_meshes": 18,
+    "evaluated_mesh_triangles": 25860,
+    "chain_links": 0,
+    "visible_load_fragments": 0
+  }
+]

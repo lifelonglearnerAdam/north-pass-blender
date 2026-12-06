@@ -1,0 +1,25 @@
+# Local/generated production data. Only receipts and notices live under sources/ in Git.
+/assets/
+/shot/
+/review/
+/renders/
+/sources/geometry/
+/sources/maps/
+/sources/vdb/
+/sources/dem/*
+!/sources/dem/tiles.json
+*.blend
+*.blend[0-9]*
+*.glb
+*.gltf
+*.vdb
+*.hdr
+*.npy
+*.part
+*.log
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store

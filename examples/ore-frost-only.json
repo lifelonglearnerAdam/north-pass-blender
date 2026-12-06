@@ -1,0 +1,18 @@
+{
+  "scene": "Lookdev / Hauler",
+  "frame": 1,
+  "camera": "Asset inspection camera",
+  "seed": 17,
+  "samples_per_pixel_max": 48,
+  "independent_variable": "ore frost coverage",
+  "variants": [
+    {
+      "image": "ore-a.jpg",
+      "frost": 0.44
+    },
+    {
+      "image": "ore-b.jpg",
+      "frost": 0.095
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+North Pass / Aggregate Shift · 冻原矿区晚班（2026-12-06）
+非商业学习镜头。视频为 5 秒、24 fps 的 Blender Cycles 渲染，无声。作者的建模与装配脚本、制作记录：https://github.com/lifelonglearnerAdam/north-pass-blender 。未使用《流浪地球》电影画面、音频或官方模型。两位视频作者提供观看参考，没有使用他们的工程或视频帧。
+文章与图片：https://zengzimo.cn/note?id=north-pass-blender
+
+改编的社区模型：CC BY 4.0，https://creativecommons.org/licenses/by/4.0/
+• Dump Truck — ElectroNick：https://sketchfab.com/3d-models/781c616da8f44982a59cb3fc3fa67f98 。调整尺寸、拆分轮组和制作滚动动画，另加轮链、格栅、工作灯与货载，调整材质。
+• Liebherr tower crane — Cem Alagozlu：https://sketchfab.com/3d-models/0f8befc223734608a5d54aad4904951f 。调整积霜、障碍灯、尺度和布置。
+• Small gas plant — Jerez Felipe：https://sketchfab.com/3d-models/79e1daac0dbe4b9385e03e6842aabeaa 。调整尺度、保护漆、积霜与照明。
+以上模型的公开分发来源：Objaverse / Allen Institute for AI，https://huggingface.co/datasets/allenai/objaverse 。各模型保留作者自己的许可。
+
+供能站几何：Copyright (c) 2025 nova-fable，planet-engine。将程序化几何按总成、材质分组，转换到 Blender；调整宽高、材质与镜头尺度。上游软件按 MIT 许可发布，包含 Three.js；同人设定的权利仍属各自权利人。
+原始许可与作者说明：https://github.com/nova-fable/planet-engine/blob/33d59e3e0b6808477b7815800aa2a1599b4c79bb/LICENSE
+
+Poly Haven 资产（CC0 1.0，https://polyhaven.com/license）：
+Modular Factory Facade、Portable Generator、Flood Lights — James Ray Cock；Overhead Crane — Timothy3D；Concrete Road Barrier 02 — Amal Kumar；Rock Face 02 — Dario Barresi、Rico Cilliers；Snow 02 — Rob Tuytel；Asphalt Snow — eye-candy.xyz；Rock Boulder Cracked — Dario Barresi、Dimitrios Savva；Industrial Sunset 02 (Pure Sky) — Jarod Guest、Sergej Majboroda。
+
+地形：Mapzen Terrain Tiles，https://registry.opendata.aws/terrain-tiles/ 。United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. 雷尼尔山附近高程经缩放，是虚构矿区背景，不是本地实景复原。
+
+车链改装、车间和输送桥装配、道路、程序化风雪、镜头调度与灯光为本次制作内容。白模、资产表、试渲对照及首尾帧均来自本工程；图片经过缩放、裁切或 WebP 压缩。ore-comparison.webp 是制作过程的试渲，ore-frost-only.webp 是公开版脚本另渲的单变量覆霜实验。仓库公开原创源码，不分发第三方模型原件或 .blend。转发样片请一并保留署名。

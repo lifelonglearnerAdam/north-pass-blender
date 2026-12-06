@@ -1,0 +1,3 @@
+# Host Python only. Blender supplies bpy, numpy and OpenVDB to the rendering scripts.
+numpy>=1.26,<3
+Pillow>=10,<13
