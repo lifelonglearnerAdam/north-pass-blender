@@ -4,6 +4,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 import hashlib
+from http.client import IncompleteRead
 import json
 from pathlib import Path
 import tempfile
@@ -89,17 +90,20 @@ def obtain(item, verify=False):
         try:
             with urlopen(req, timeout=35) as src, partial.open("wb") as dst:
                 count = 0
+                digest = hashlib.sha256()
                 for block in iter(lambda: src.read(512 * 1024), b""):
                     count += len(block)
                     if count > item.size:
                         raise ValueError("File exceeds manifest size")
                     dst.write(block)
-            if not matches(partial, item):
+                    digest.update(block)
+            # Verify the stream before publishing it, without reading the file twice.
+            if count != item.size or digest.hexdigest() != item.digest:
                 raise ValueError("SHA-256 or size differs from the manifest")
             partial.replace(item.path)
             print("Downloaded", item.path.name, flush=True)
             return "downloaded"
-        except (OSError, ValueError) as exc:
+        except (OSError, ValueError, IncompleteRead) as exc:
             last = exc
         finally:
             partial.unlink(missing_ok=True)

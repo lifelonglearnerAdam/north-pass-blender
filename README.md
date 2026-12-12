@@ -6,6 +6,12 @@
 
 ![North Pass，第 1 帧，Blender Cycles 渲染](examples/cab.webp)
 
+## 先用浏览器看片
+
+下载仓库后打开 `review.html`。用左右方向键逐帧定位，在 1、60、120 帧之间跳转；拖动分隔线比较同一机位的两档霜覆盖。记录问题时选择当前帧或材质对照，点击记录中的帧号或分隔位置即可回看。标记已解决后可筛选剩余问题，或导出全部 JSON 交给下一位审片人。
+
+审片页使用随仓库提供的样片和对照图，不需要安装 Blender。批注保存在浏览器本地。需要稳定保存时请通过 `python3 -m http.server 8000 --bind 127.0.0.1` 提供页面，清理浏览器前导出批注。界面使用本地 [Pico CSS](https://picocss.com) 2.1.1，许可见 `vendor/pico-LICENSE.md`。
+
 ## 先拿一个不需要下载的资产试手
 
 需要 `git`、`make` 和能从终端运行的 **Blender 4.5 LTS**。下面的命令在 Linux 测试。重建会写入或覆盖这个克隆里的 `assets/`、`review/`、`shot/` 和 `renders/`；请在新目录里试，不要在已有美术工程里运行。不会连接 AI 服务，不需要 MCP 或 API 密钥。
