@@ -1,4 +1,6 @@
 import hashlib
+from http.client import IncompleteRead
+from io import BytesIO
 import json
 from pathlib import Path
 import sys
@@ -33,6 +35,34 @@ class ProductionReceiptTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Missing or different"):
                     obtain(item, verify=True)
                 self.assertEqual(f.read_bytes(), b"abd")
+
+    @patch("fetch_sources.time.sleep")
+    @patch("fetch_sources.urlopen")
+    def test_download_hashes_each_retry_independently(self, request, sleep):
+        data = b"a" * (512 * 1024) + b"b"
+        request.side_effect = [IncompleteRead(b"a"), BytesIO(data[:-1]), BytesIO(data)]
+        with tempfile.TemporaryDirectory() as w:
+            path = Path(w) / "rock.bin"
+            item = Input(path, "https://example.invalid", len(data), hashlib.sha256(data).hexdigest())
+            with patch("fetch_sources.matches", wraps=matches) as verify:
+                self.assertEqual(obtain(item), "downloaded")
+                verify.assert_called_once_with(path, item)
+            self.assertEqual(sleep.call_count, 2)
+            self.assertTrue(matches(path, item))
+            self.assertEqual(list(path.parent.iterdir()), [path])
+
+    @patch("fetch_sources.time.sleep")
+    @patch("fetch_sources.urlopen")
+    def test_bad_download_never_replaces_existing_file(self, request, sleep):
+        request.side_effect = [BytesIO(b"abcd"), BytesIO(b""), BytesIO(b"abd")]
+        with tempfile.TemporaryDirectory() as w:
+            path = Path(w) / "rock.bin"
+            path.write_bytes(b"old")
+            item = Input(path, "https://example.invalid", 3, hashlib.sha256(b"abc").hexdigest())
+            with self.assertRaisesRegex(RuntimeError, "SHA-256"):
+                obtain(item)
+            self.assertEqual(path.read_bytes(), b"old")
+            self.assertEqual(list(path.parent.iterdir()), [path])
 
     def test_example_movie_and_artist_credits(self):
         b = (ROOT / "examples/north-pass.mp4").read_bytes()

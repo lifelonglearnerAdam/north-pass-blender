@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>North Pass · Shot review</title>
+  <link rel="stylesheet" href="vendor/pico.min.css">
+  <script defer src="src/review.js"></script>
+  <style>
+    video, .proof { display:block; width:100%; background:#07090c; aspect-ratio:1280/536; }
+    .transport { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin:.75rem 0; }
+    .transport button, #notes button { font-size:.8rem; padding:.38rem .7rem; margin:0; }
+    output { font-variant-numeric:tabular-nums; }
+    #notes { padding:0; }
+    #notes li { list-style:none; overflow-wrap:anywhere; border-top:1px solid var(--pico-muted-border-color); padding:.8rem 0; }
+    #notes span { white-space:pre-wrap; }
+    .compare { aspect-ratio:560/239; position:relative; }
+    .compare div { position:absolute; inset:0; background:url('examples/ore-frost-only.webp') left center / 201.0714% 100% no-repeat; }
+    .compare #right { background-position:right center; clip-path:inset(0 0 0 50%); }
+    #divider { position:absolute; left:50%; height:100%; border-left:2px solid white; }
+    @media(min-width:992px){.grid.review{grid-template-columns:minmax(0,2fr) minmax(280px,1fr)}}
+  </style>
+</head>
+<body>
+<main class="container">
+  <nav><strong>NORTH PASS / 01</strong><a href="examples/CREDITS.txt">Credits</a></nav>
+  <hgroup><h1>Shot review</h1><p>Aggregate Shift · 24 fps · frames 1–120</p></hgroup>
+  <div class="grid review">
+    <section>
+      <video id="proof" controls muted playsinline preload="metadata" poster="examples/cab.webp" src="examples/north-pass.mp4"></video>
+      <div class="transport">
+        <button id="prev" aria-label="Previous frame">−1</button>
+        <output id="frame" for="position">001 / 120</output>
+        <button id="next" aria-label="Next frame">+1</button>
+        <button class="secondary" data-seek="1">Cab</button>
+        <button class="secondary" data-seek="60">Crosswind</button>
+        <button class="secondary" data-seek="120">Quarry</button>
+      </div>
+      <input type="range" min="1" max="120" value="1" id="position" aria-label="Frame number">
+      <small id="video-info">Pause and use ← / → to step through the proof. Frame numbers refer to the 24 fps timeline.</small>
+      <article>
+        <header>Controlled comparison · ore frost coverage</header>
+        <div class="compare" role="img" aria-label="Hauler cargo under two frost settings">
+          <div></div><div id="right"></div><span id="divider"></span>
+        </div>
+        <div class="transport"><small>A · 0.440</small><small style="margin-left:auto">B · 0.095</small></div>
+        <input id="wipe" type="range" value="50" aria-label="Split between variants A and B">
+        <small>Inspection camera · seed 17 · 48 sample cap. <a href="examples/ore-frost-only.json">Study settings</a></small>
+      </article>
+    </section>
+    <aside>
+      <article>
+        <header><b>Review notes</b> · <output id="count">0</output></header>
+        <form id="record">
+          <label>Target<select id="target"><option value="shot">Current frame</option><option value="frost">Frost comparison</option></select></label>
+          <label>Observation<textarea id="message" rows="3" maxlength="1600" required placeholder="What should change before the next render?"></textarea></label>
+          <button id="capture">Record note</button>
+        </form>
+        <p><small id="status" role="status">Stored in this browser. Export before clearing site data.</small></p>
+        <label><input type="checkbox" id="open"> Only unresolved</label>
+        <ol id="notes"></ol>
+        <button class="outline" id="export">Export all notes · JSON</button>
+      </article>
+    </aside>
+  </div>
+</main>
+</body>
+</html>
